@@ -301,7 +301,7 @@
         </thead>
         <tbody>
           <tr><td>Cloudflare edge</td><td><code>remote-mcp.dev</code> zone</td><td>TLS termination, DDoS absorption, edge caching of static assets</td></tr>
-          <tr><td>cloudflared</td><td>Docker host, lab network</td><td>Outbound-only tunnel to the edge; the origin's single trusted proxy</td></tr>
+          <tr><td>cloudflared</td><td>Dedicated LXC on Proxmox, lab network</td><td>Outbound-only tunnel to the edge; the origin's single trusted proxy</td></tr>
           <tr><td>Copilot web server</td><td>metra-mcp container, :8080</td><td>Serves <code>/</code>, <code>/copilot</code>, <code>/stats</code>, <code>/topo</code> and the <code>/api/chat</code> proxy</td></tr>
           <tr><td>Metra MCP server</td><td>Same process, <code>/mcp</code></td><td>Ten GTFS tools over streamable HTTP, with a Host allowlist</td></tr>
           <tr><td>Netskope AI Gateway</td><td>Lab VM, <code>ai-gw</code></td><td>Inline inspection of the Anthropic Messages traffic; slug routing, tenant auth; vaults the Anthropic API key and injects <code>x-api-key</code> upstream</td></tr>
