@@ -13,9 +13,40 @@ function esc(s) {
   return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
+// Timestamps arrive as UTC ISO strings. "local" renders them in the browser's
+// own zone; the choice is per-viewer, so localStorage (which may be blocked)
+// is fine and UTC is the fallback.
+const TZ_KEY = "metra-stats-tz";
+let tzMode = "utc";
+try { if (localStorage.getItem(TZ_KEY) === "local") tzMode = "local"; } catch {}
+
+// Short zone name for the headers, e.g. "CST"; falls back to the IANA name.
+const localZone = (() => {
+  try {
+    const part = new Intl.DateTimeFormat(undefined, { timeZoneName: "short" })
+      .formatToParts(new Date()).find(p => p.type === "timeZoneName");
+    return part ? part.value : Intl.DateTimeFormat().resolvedOptions().timeZone;
+  } catch { return "local"; }
+})();
+
+const pad = (n) => String(n).padStart(2, "0");
+
 function fmtTs(ts) {
   if (!ts) return "";
+  if (tzMode === "local") {
+    const d = new Date(ts);
+    if (!isNaN(d)) {
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    }
+  }
   return ts.replace("T", " ").replace("+00:00", "").replace("Z", "");
+}
+
+function paintTz() {
+  const label = tzMode === "local" ? localZone : "UTC";
+  $("tz-btn").textContent = `Times: ${tzMode === "local" ? "Local" : "UTC"}`;
+  document.querySelectorAll(".ts-head").forEach(th => { th.textContent = `Time (${label})`; });
+  $("tz-note").textContent = label;
 }
 
 // ── Top-list panels ────────────────────────────────────────────────────────
@@ -172,6 +203,13 @@ $("dash-filter").addEventListener("input", renderDash);
 $("mcp-clear").addEventListener("click", () => { $("mcp-filter").value = ""; renderMcp(); });
 $("dash-clear").addEventListener("click", () => { $("dash-filter").value = ""; renderDash(); });
 $("refresh-btn").addEventListener("click", refresh);
+$("tz-btn").addEventListener("click", () => {
+  tzMode = tzMode === "local" ? "utc" : "local";
+  try { localStorage.setItem(TZ_KEY, tzMode); } catch {}
+  paintTz();
+  renderMcp();
+  renderDash();
+});
 // Expand/collapse long argument and detail cells via delegation (no inline
 // handlers, so the page can run under a script-src 'self' CSP).
 document.addEventListener("click", (e) => {
@@ -179,5 +217,6 @@ document.addEventListener("click", (e) => {
   if (td) td.classList.toggle("expanded");
 });
 
+paintTz();
 paintCountdown();
 refresh();

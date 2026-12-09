@@ -31,6 +31,8 @@
       </span>
       <a href="/" class="m-nav-link">Docs</a>
       <a href="/copilot" class="m-nav-link">Copilot</a>
+      <!-- Label and column headers rewritten by stats.js; choice kept in localStorage. -->
+      <button id="tz-btn" class="btn btn-secondary" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em;" title="Switch between UTC and your local time">Times: UTC</button>
       <button id="refresh-btn" class="btn btn-secondary" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em;">Refresh</button>
     </div>
   </div>
@@ -111,7 +113,7 @@
     <table class="table" style="min-width: 1120px;">
       <thead>
         <tr>
-          <th style="width: 182px;">Time (UTC)</th>
+          <th class="ts-head" style="width: 182px;">Time (UTC)</th>
           <th style="width: 128px;">IP</th>
           <th style="width: 172px;">Tool</th>
           <th>Arguments</th>
@@ -138,7 +140,7 @@
     <table class="table" style="min-width: 1000px;">
       <thead>
         <tr>
-          <th style="width: 182px;">Time (UTC)</th>
+          <th class="ts-head" style="width: 182px;">Time (UTC)</th>
           <th style="width: 128px;">IP</th>
           <th style="width: 150px;">Path</th>
           <th style="width: 140px;">Event</th>
@@ -158,7 +160,7 @@
     <a href="/">Docs</a>
     <span>&middot;</span>
     <a href="/copilot">Copilot</a>
-    <span style="margin-left: auto; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;">Events retained in SQLite &middot; times in UTC</span>
+    <span style="margin-left: auto; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;">Events retained in SQLite &middot; times in <span id="tz-note">UTC</span></span>
   </div>
 
   <script src="/stats.js"></script>
